@@ -79,7 +79,7 @@ Route::get('/generate-sitemap', function () {
     $produks = Produk::all();
     foreach ($produks as $produk) {
         $sitemap->add(
-            Url::create("/produk/{$produk->slug}")
+            Url::create("/portfolio/{$produk->slug}")
                 ->setLastModificationDate($produk->updated_at)
                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)
                 ->setPriority(0.7)
@@ -96,8 +96,8 @@ Route::get('/generate-sitemap', function () {
         );
     }
 
-    $sitemap->writeToFile(public_path('sitemap.xml'));
-    // $sitemap->writeToFile('/home/agbb9799/public_html/putracabe/sitemap.xml');
+    // $sitemap->writeToFile(public_path('sitemap.xml'));
+    $sitemap->writeToFile('/home/agbb9799/public_html/lokatechstudio/sitemap.xml');
 
     return 'Sitemap berhasil dibuat!';
 });
